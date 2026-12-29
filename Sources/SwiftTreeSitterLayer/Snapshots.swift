@@ -24,15 +24,7 @@ public struct LanguageLayerSnapshot: Sendable {
 	}
 
 	var rangeSet: IndexSet {
-		var set = IndexSet()
-
-		for tsRange in tree.includedRanges {
-			let range = tsRange.bytes.range
-
-			set.insert(integersIn: Range(range) ?? 0..<0)
-		}
-
-		return set
+		IndexSet(includedRanges: tree.includedRanges)
 	}
 
 	func queryTarget(for queryDef: Query.Definition) throws -> LanguageLayerQueryCursor.Target {

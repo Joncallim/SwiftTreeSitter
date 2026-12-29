@@ -328,13 +328,7 @@ extension LanguageLayer {
 		self.sublayers[name] = layer
 		self.missingInjections[name] = nil
 
-		var affectedSet = IndexSet()
-
-		for tsRange in tsRanges {
-			let rangeSet = IndexSet(integersIn: tsRange.bytes.range)
-
-			affectedSet.formUnion(rangeSet)
-		}
+		let affectedSet = IndexSet(includedRanges: tsRanges)
 
 		return layer.parse(with: content, affecting: affectedSet, resolveSublayers: true)
 	}

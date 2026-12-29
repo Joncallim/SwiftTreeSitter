@@ -60,3 +60,20 @@ range lookup with binary search. All6,000 cross-runtime traces agree;282
 original incremental/fresh discrepancies retain failing status. No ABI/header,
 grammar, licence or unrelated dependency upgrade occurs. Application fresh-policy
 regressions and full hosted integration remain required before adoption.
+
+## Included ranges in fresh language layers
+
+When MostlyText re-enables highlighting after a document shrinks, it can build
+a child tree with tens of thousands of separate Markdown ranges. Constructing
+a new union for every range copied the already collected intervals. The
+initial child now inserts each range directly into a single index set, using
+the same conversion as the snapshot. Each byte endpoint is divided by two
+before insertion. Empty spans contribute nothing and gaps stay open.
+
+`IncludedRangeSetTests` compares the earlier union with overlapping, repeated,
+out-of-order, empty and odd byte ranges. It checks every interval in a
+46,512-range model of the large Markdown fixture. The existing replacement
+tests still cover edits to a live child. This patch leaves query expansion,
+child replacement and grammar sources alone. The standalone package lock
+now matches the existing manifest's tree-sitter revision
+`1884982a418525e2e251ba331da929fccd354f3f`.
